@@ -362,7 +362,7 @@ var DATA = {
       { time:"09:00~10:00", min:"60분", title:"🚌 이동 (신라스테이 → 삼성)", plain:true },
       { time:"10:00~12:00", min:"120분", title:"보안시설 벤치마킹 (삼성)", logo:SAMSUNG_LOGO },
       { time:"12:00~13:30", min:"90분", title:"🍱 점심식사", plain:true },
-      { time:"13:30~", min:"", title:"🚌 이동 및 설문조사·종료", desc:"① 식당 → 천안아산역   ② 식당 → 신라스테이", plain:true }
+      { time:"13:30~", min:"", title:"🚌 이동 및 설문조사·종료", desc:"① 식당 → 천안아산역   ② 식당 → 신라스테이(자가용 이용자)\n※ 자가용 이용자는 ②번 차량 탑승\n※ 탑승 전 현장 안내에 따라 노선 선택", plain:true }
     ]}
   ],
   preparation: { dress:"교육 분위기를 저해하지 않는 자유로운 복장(비즈니스 캐주얼 권장)",
@@ -482,7 +482,7 @@ function CourseTab(p){
         h("div",{style:{flex:1}},
           h("div",{style:{fontSize:main?"13.5px":"12.5px",fontWeight:main?800:400,color:s.tbd?"#8a93a3":C.ink,lineHeight:1.5,wordBreak:"keep-all"}},s.title),
           s.logo && h("img",{src:s.logo,alt:"삼성 로고",style:{display:"block",height:"36px",width:"auto",marginTop:"8px"}}),
-          s.desc && h("div",{style:{fontSize:"11.5px",color:"#7a8394",marginTop:"2px"}},s.desc),
+          s.desc && h("div",{style:{fontSize:"11.5px",color:"#7a8394",marginTop:"2px",lineHeight:1.65,whiteSpace:"pre-line",wordBreak:"keep-all"}},s.desc),
           s.speaker && h("div",{style:{display:"inline-block",marginTop:"7px",fontSize:"11.5px",fontWeight:700,color:C.navy,background:C.ySoft,borderRadius:"3px",padding:"2px 8px"}},"🎙️ "+s.speaker)));
     })),
     d.sessions.some(function(s){ return s.title.indexOf("이동")>=0; }) &&
